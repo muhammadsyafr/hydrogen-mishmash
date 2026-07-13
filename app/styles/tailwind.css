@@ -1,0 +1,44 @@
+/**
+ * Tailwind v4 — CSS-first configuration.
+ * Brand tokens live in @theme so they become utilities:
+ *   text-clay, bg-ink, text-cream, font-display, etc.
+ */
+
+@import 'tailwindcss';
+
+@theme {
+  /* Typography */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+
+  /* Brand palette — warm, harmonized */
+  --color-cream: #f5f1e8; /* page background */
+  --color-paper: #ece6da; /* raised surfaces */
+  --color-ink: #1b1815; /* near-black, warm */
+  --color-ink-soft: #2a251f; /* raised dark surface */
+  --color-clay: #d9531e; /* primary accent (orange) */
+  --color-clay-bright: #ff7a3d; /* accent hover */
+  --color-sand: #cdbfa6; /* warm neutral */
+  --color-moss: #7c7a52; /* secondary accent (olive) */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Let Tailwind text-* utilities control link color instead of a hard reset. */
+  a {
+    color: inherit;
+  }
+}
