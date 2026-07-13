@@ -1,5 +1,5 @@
 import {Suspense} from 'react';
-import {Await, NavLink} from 'react-router';
+import {Await, NavLink, Form} from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
 
 interface FooterProps {
@@ -8,7 +8,7 @@ interface FooterProps {
   publicStoreDomain: string;
 }
 
-const CONTACT_EMAIL = 'hello@mishmash.pt';
+const CONTACT_EMAIL = 'hello@mishmash.com';
 
 const SOCIAL_LINKS = [
   {title: 'Instagram', url: 'https://instagram.com'},
@@ -27,7 +27,7 @@ export function Footer({
   header,
   publicStoreDomain,
 }: FooterProps) {
-  const shopName = header?.shop?.name || 'mishmash';
+  const shopName = 'mishmash';
   const primaryDomainUrl = header?.shop?.primaryDomain?.url;
 
   return (
@@ -42,7 +42,40 @@ export function Footer({
               <CornerDots />
 
               <div className="relative z-10 px-8 pt-14 sm:px-14 sm:pt-16">
-                <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
+                {/* Newsletter */}
+                <div className="grid gap-8 border-b border-cream/15 pb-12 sm:grid-cols-[1.2fr_1fr] sm:items-start sm:pb-14">
+                  <div>
+                    <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.05] tracking-tight text-cream">
+                      Join the mishmash.
+                    </h2>
+                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-sand/70">
+                      Early access to drops, restock alerts, and 10% off your
+                      first order.
+                    </p>
+                  </div>
+                  <Form
+                    method="post"
+                    action="/"
+                    onSubmit={(e) => e.preventDefault()}
+                    className="flex w-full max-w-none flex-wrap gap-2.5 sm:mt-1.5"
+                  >
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      placeholder="you@email.com"
+                      className="min-w-[200px] flex-1 rounded-full border border-cream/30 bg-transparent px-5 py-3 text-sm text-cream outline-none placeholder:text-cream/40 focus:border-clay"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-full bg-clay px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition hover:brightness-105 active:scale-95"
+                    >
+                      Subscribe
+                    </button>
+                  </Form>
+                </div>
+
+                <div className="flex flex-col gap-12 pt-12 sm:pt-14 lg:flex-row lg:justify-between">
                   {/* Left: contacts */}
                   <div>
                     <h2 className="font-display text-3xl font-light tracking-tight text-cream sm:text-4xl">
@@ -56,8 +89,8 @@ export function Footer({
                       <Arrow />
                     </a>
                     <p className="mt-6 max-w-xs text-sm leading-relaxed text-sand/70">
-                      Stationery obsessed and perfectionists at heart. Designed
-                      in Portugal.
+                      Everyday streetwear, made to be worn any way. No rules,
+                      no matching sets.
                     </p>
                   </div>
 
@@ -192,7 +225,7 @@ function LegalColumn({
 
 function ColumnHeading({children}: {children: React.ReactNode}) {
   return (
-    <span className="text-xs uppercase tracking-[0.2em] text-moss">
+    <span className="font-mono text-xs uppercase tracking-[0.2em] text-moss">
       {children}
     </span>
   );

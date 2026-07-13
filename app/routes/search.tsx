@@ -14,7 +14,7 @@ import type {
 } from 'storefrontapi.generated';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Search`}];
+  return [{title: `Search — mishmash`}];
 };
 
 export async function loader({request, context}: Route.LoaderArgs) {
@@ -41,39 +41,80 @@ export default function SearchPage() {
   if (type === 'predictive') return null;
 
   return (
-    <div className="search">
-      <h1>Search</h1>
-      <SearchForm>
-        {({inputRef}) => (
+    <div className="mx-auto max-w-6xl px-6 py-14">
+      <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-ink/50">
+        Search
+      </p>
+      <h1 className="font-display text-[clamp(1.75rem,4.5vw,3rem)] font-bold leading-tight tracking-tight">
+        {term ? (
           <>
+            Results for <span className="text-clay">“{term}”</span>
+          </>
+        ) : (
+          'Search our shop'
+        )}
+      </h1>
+
+      <SearchForm className="w-full max-w-none">
+        {({inputRef}) => (
+          <div className="mt-8 flex items-center gap-4 border-b-2 border-ink pb-4">
+            <SearchIcon />
             <input
               defaultValue={term}
               name="q"
-              placeholder="Search…"
+              placeholder="Search for products…"
               ref={inputRef}
               type="search"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 font-display text-xl font-semibold text-ink outline-none placeholder:text-ink/40 sm:text-2xl"
             />
-            &nbsp;
-            <button type="submit">Search</button>
-          </>
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-ink px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cream transition hover:bg-clay active:scale-95"
+            >
+              Search
+            </button>
+          </div>
         )}
       </SearchForm>
-      {error && <p style={{color: 'red'}}>{error}</p>}
-      {!term || !result?.total ? (
-        <SearchResults.Empty />
-      ) : (
-        <SearchResults result={result} term={term}>
-          {({articles, pages, products, term}) => (
-            <div>
-              <SearchResults.Products products={products} term={term} />
-              <SearchResults.Pages pages={pages} term={term} />
-              <SearchResults.Articles articles={articles} term={term} />
-            </div>
-          )}
-        </SearchResults>
-      )}
+
+      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+
+      <div className="mt-12">
+        {!term || !result?.total ? (
+          <SearchResults.Empty />
+        ) : (
+          <SearchResults result={result} term={term}>
+            {({articles, pages, products, term}) => (
+              <div>
+                <SearchResults.Products products={products} term={term} />
+                <SearchResults.Pages pages={pages} term={term} />
+                <SearchResults.Articles articles={articles} term={term} />
+              </div>
+            )}
+          </SearchResults>
+        )}
+      </div>
       <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />
     </div>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      className="shrink-0 text-ink"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
   );
 }
 

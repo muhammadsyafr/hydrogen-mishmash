@@ -8,18 +8,52 @@
 
 @theme {
   /* Typography */
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne Variable', 'Manrope Variable', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
 
-  /* Brand palette — warm, harmonized */
-  --color-cream: #f5f1e8; /* page background */
-  --color-paper: #ece6da; /* raised surfaces */
-  --color-ink: #1b1815; /* near-black, warm */
-  --color-ink-soft: #2a251f; /* raised dark surface */
-  --color-clay: #d9531e; /* primary accent (orange) */
-  --color-clay-bright: #ff7a3d; /* accent hover */
-  --color-sand: #cdbfa6; /* warm neutral */
-  --color-moss: #7c7a52; /* secondary accent (olive) */
+  /* Brand palette — streetwear pivot, warm neutrals + pink accent */
+  --color-cream: #f2efe9; /* page background */
+  --color-paper: #e4e0d6; /* raised surfaces */
+  --color-ink: #171512; /* near-black, warm */
+  --color-ink-soft: #2a2620; /* raised dark surface */
+  --color-clay: #f26e8c; /* primary accent (pink) */
+  --color-clay-bright: #ff8fa8; /* accent hover */
+  --color-sand: #ddd6c7; /* warm neutral */
+  --color-moss: #8a7f6b; /* secondary/eyebrow label color */
+
+  --animate-marquee: mm-marquee 26s linear infinite;
+  --animate-preloader-word: mm-preloader-word 0.7s cubic-bezier(0.16, 1, 0.3, 1)
+    0.15s both;
+  --animate-preloader-bar: mm-preloader-bar 1.1s cubic-bezier(0.65, 0, 0.35, 1)
+    0.1s both;
+}
+
+@keyframes mm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes mm-preloader-word {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mm-preloader-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @layer base {
@@ -27,6 +61,13 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-cream);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   h1,
@@ -34,7 +75,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   /* Let Tailwind text-* utilities control link color instead of a hard reset. */

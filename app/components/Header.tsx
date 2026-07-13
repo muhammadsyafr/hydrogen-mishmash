@@ -23,7 +23,7 @@ export function Header({
   cart,
   publicStoreDomain,
 }: HeaderProps) {
-  const {shop, menu} = header;
+  const {menu} = header;
   return (
     <header className="sticky top-0 z-40 border-b border-sand/50 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
@@ -32,7 +32,7 @@ export function Header({
           <HeaderMenuMobileToggle />
           <NavLink prefetch="intent" to="/" end className="shrink-0">
             <span className="font-display text-2xl font-medium lowercase tracking-tight text-ink">
-              {shop.name}
+              mishmash
             </span>
           </NavLink>
         </div>
@@ -72,7 +72,7 @@ export function HeaderMenu({
 
   function linkClass(viewport: Viewport) {
     return viewport === 'desktop'
-      ? 'text-xs uppercase tracking-[0.15em] text-ink/70 transition hover:text-clay'
+      ? 'font-mono text-xs uppercase tracking-[0.15em] text-ink/70 transition hover:text-clay'
       : 'text-base text-ink transition hover:text-clay';
   }
 

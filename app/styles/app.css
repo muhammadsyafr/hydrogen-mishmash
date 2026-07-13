@@ -1,17 +1,18 @@
+@layer base {
 :root {
   --aside-width: 400px;
   --cart-aside-summary-height-with-discount: 300px;
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
   --header-height: 64px;
-  --color-dark: #1b1815;
-  --color-light: #f5f1e8;
-  --color-ink-soft: #2a251f;
-  --color-paper: #ece6da;
-  --color-clay: #d9531e;
-  --color-clay-bright: #ff7a3d;
-  --color-sand: #cdbfa6;
-  --color-moss: #7c7a52;
+  --color-dark: #171512;
+  --color-light: #f2efe9;
+  --color-ink-soft: #2a2620;
+  --color-paper: #e4e0d6;
+  --color-clay: #f26e8c;
+  --color-clay-bright: #ff8fa8;
+  --color-sand: #ddd6c7;
+  --color-moss: #8a7f6b;
 }
 
 img {
@@ -943,4 +944,5 @@ aside header {
 .collection-item img,
 .product-item img {
   border-radius: 14px;
+}
 }

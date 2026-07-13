@@ -11,14 +11,17 @@ import {
   useRouteLoaderData,
 } from 'react-router';
 import type {Route} from './+types/root';
-import '@fontsource-variable/inter/index.css';
-import '@fontsource-variable/space-grotesk/index.css';
+import '@fontsource-variable/manrope/index.css';
+import '@fontsource-variable/syne/index.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
 import favicon from '~/assets/favicon.svg';
-import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
+import {FOOTER_QUERY, HEADER_QUERY, SHOP_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import tailwindCss from './styles/tailwind.css?url';
 import {PageLayout} from './components/PageLayout';
+import {Preloader} from './components/Preloader';
 
 export type RootLoader = typeof loader;
 
@@ -103,15 +106,24 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context}: Route.LoaderArgs) {
   const {storefront} = context;
 
-  const [header] = await Promise.all([
-    storefront.query(HEADER_QUERY, {
+  let header;
+  try {
+    header = await storefront.query(HEADER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
         headerMenuHandle: 'main-menu', // Adjust to your header menu handle
       },
-    }),
-    // Add other queries here, so that they are loaded in parallel
-  ]);
+    });
+  } catch (error) {
+    // The header menu requires the `unauthenticated_read_content` scope. If the
+    // token lacks it the query throws, so fall back to shop-only data and let
+    // the Header render its built-in FALLBACK_HEADER_MENU.
+    console.error(error);
+    const {shop} = await storefront.query(SHOP_QUERY, {
+      cache: storefront.CacheLong(),
+    });
+    header = {shop, menu: null};
+  }
 
   return {header};
 }
@@ -180,6 +192,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
+      <Preloader />
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>

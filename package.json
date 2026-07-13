@@ -14,8 +14,9 @@
   },
   "prettier": "@shopify/prettier-config",
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource-variable/syne": "^5.2.7",
+    "@fontsource/dm-mono": "^5.2.7",
     "@shopify/hydrogen": "2026.4.4",
     "graphql": "^16.10.0",
     "graphql-tag": "^2.12.6",
